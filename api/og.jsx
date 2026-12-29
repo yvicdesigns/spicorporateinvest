@@ -15,14 +15,14 @@ export default async function handler(req) {
       return new Response('Product ID is required', { status: 400 });
     }
 
-    // Connect to Supabase to fetch product details using hardcoded values instead of process.env
-    const supabaseUrl = 'https://spicorpinvest.com';
-    const supabaseKey = 'public-anon-key'; // Replace with actual key if necessary, or use an API proxy
+    // Shared "groupe-spi" Supabase project (SPI data lives in schema `spi`).
+    const supabaseUrl = process.env.VITE_SUPABASE_URL;
+    const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY;
     
     let product = null;
 
     if (supabaseUrl && supabaseKey) {
-      const supabase = createClient(supabaseUrl, supabaseKey);
+      const supabase = createClient(supabaseUrl, supabaseKey, { db: { schema: 'spi' } });
       const { data } = await supabase
         .from('products')
         .select('*')

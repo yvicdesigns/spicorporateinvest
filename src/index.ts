@@ -20,7 +20,7 @@ export default {
       if (productId) {
         // Construct the expected OG image URL
         const imageUrl = `https://spicorpinvest.com/assets/products/${productId}-og.jpg`;
-        const defaultImageUrl = 'https://dfsewbhkwnqwoygynhlb.supabase.co/storage/v1/object/public/website-logo/og-image-spi.png';
+        const defaultImageUrl = `${env.SUPABASE_URL}/storage/v1/object/public/website-logo/og-image-spi.png`;
         
         const title = `Produit ${productId} | SPI Corporate Invest`;
         const description = 'Découvrez ce produit exceptionnel du Groupe SPI.';
@@ -64,7 +64,7 @@ export default {
       } else {
         const title = 'SPI Corporate Invest';
         const description = 'Excellence Multisectorielle';
-        const imageUrl = 'https://dfsewbhkwnqwoygynhlb.supabase.co/storage/v1/object/public/website-logo/og-image-spi.png';
+        const imageUrl = `${env.SUPABASE_URL}/storage/v1/object/public/website-logo/og-image-spi.png`;
 
         const html = `<!DOCTYPE html>
 <html lang="fr">
